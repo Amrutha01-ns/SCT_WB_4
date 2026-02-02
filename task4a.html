@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskPlanner Pro | Aesthetic Tracking</title>
+    <link rel="stylesheet" href="task4a.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <header id="hero" class="hero-section">
+        <h1 class="hero-quote">
+            "Hey, I'm here to track your,,<br><span>"plan"</span>
+        </h1>
+        <button onclick="openCalendar()" class="cta-btn">Create Plan</button>
+    </header>
+
+    <main id="workspace" class="container mx-auto p-6 space-y-12 pb-60"></main>
+
+    <div id="calendarModal" class="modal-overlay hidden">
+        <div class="calendar-card animate-pop">
+            <div class="modal-header flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold">Select Date</h3>
+                <button onclick="closeModal('calendarModal')"><i data-lucide="x"></i></button>
+            </div>
+            <div class="calendar-weekday-grid">
+                <div class="sun">S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+            </div>
+            <div id="calendarGrid" class="calendar-numbers-grid"></div>
+        </div>
+    </div>
+
+    <div id="taskModal" class="modal-overlay hidden">
+        <div class="modal-content glass animate-pop">
+            <h3 id="modalTitle" class="text-2xl font-black mb-2 text-indigo-600 text-center">New Task</h3>
+            <p id="modalSubtitle" class="text-xs text-slate-400 text-center mb-6 hidden">Update the name or reallocate your time below.</p>
+            
+            <div class="input-group space-y-4">
+                <div>
+                    <label class="label-text">Task Name</label>
+                    <input id="taskName" type="text" placeholder="e.g., Morning Yoga" class="w-full mt-1">
+                </div>
+                
+                <div class="time-inputs flex gap-4">
+                    <div class="flex-1">
+                        <label class="label-text">Start Time</label>
+                        <input id="startTime" type="time" value="00:00" class="w-full mt-1">
+                    </div>
+                    <div class="flex-1">
+                        <label class="label-text">End Time</label>
+                        <input id="endTime" type="time" value="00:00" class="w-full mt-1">
+                    </div>
+                </div>
+                
+                <button id="taskSubmitBtn" onclick="saveTask()" class="save-btn">
+                    Confirm & Enter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="motivation-banner">
+        <div class="banner-design">
+            <p class="main-quote">"Be in present, love what you do, give your best"</p>
+            <span class="author-tag">– by Known</span>
+        </div>
+    </footer>
+
+    <script src="task4a.js"></script>
+</body>
+</html>
